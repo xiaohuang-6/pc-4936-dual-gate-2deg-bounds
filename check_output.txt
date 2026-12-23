@@ -1,0 +1,16 @@
+PC-4936 DUAL-GATE 2DEG PARTIAL RESULT VERIFIED
+flint_dps: 80
+bundle: solve_cpp_sha256=aa14f498e372c430 shards=8 raw_bytes=108416 gz_bytes=20028
+shard_audit: pts=32 rows=160 max_ex_err=1.00e-09 max_se_err=4.60e-12 max_d10_err=5.00e-10 max_d1w_err=7.00e-11
+audit_bugs: fl_dmc1=[0.3594,1.2576] fl_acc1=[0.382,0.777] fl_acc2=[0.651,0.948] fl_vmc_below_LB=48/96(FL0=25/32,FL5=23/32,FL1=0/32) wc_safm_ex_below_LB=5/32 wc_blowups=5
+audit_jastrow: r_peak_over_rc=[0.128,0.214] max_neg_u_FL0=9.01 FL1=4.57 WC_sAFM=6.07 WC_FM=2.57 xover_reported=0.04566619
+audit_clean_wc: n=27/32 FM_below_sAFM=23/27 mean_mRy=-0.0878 range_mRy=[-0.2611,+0.0832]
+theorem1_duality: r085_rel1200=[0.0000003126,0.0000003127] r084_vs_086=[0.0456658735,0.0456658736] euler_max_rel<1.04e-19 max_per_tail<2.97e-08
+theorem2_ln_ball: c_LN=[2.2219682394,2.2219682395] R_star_over_rs=[1.0801234497,1.0801234498] gap_mRy=[0.174,0.349] E_smear_tri=+0.000140 clus=+0.017696 d20=+0.017431
+theorem2_corners: (55,28):Mad=[-0.0790074,-0.0790073],LN=[-0.0793561,-0.0793560] (65,28):Mad=[-0.0790074,-0.0790073],LN=[-0.0793561,-0.0793560] (55,49):Mad=[-0.0451720,-0.0451719],LN=[-0.0453463,-0.0453462] (65,49):Mad=[-0.0451523,-0.0451522],LN=[-0.0453463,-0.0453462]
+theorem2_harm_wc_vs_dmc: mean_mRy=+0.312 range_mRy=[+0.178,+0.603]
+theorem3_hf: dc_HF=1.00000000 rs_FM1_inf=[2.01113779,2.01113780] rs_St2_inf=[2.22144146,2.22144147] d55:FM1=[2.0114311,2.0114312],St2=[2.2216278,2.2216279] d65:FM1=[2.0113477,2.0113478],St2=[2.2215748,2.2215749]
+theorem3_qstar_over_kF: inv_dkF=[0.3045,0.6300] pi_over_2dkF=[0.4784,0.9896]
+theorem4_jastrow: x_star_0=[0.4215351654,0.4215351655] u_mono_C2=PASS
+tamper_tests: 12/12 PASSED
+privacy_and_hygiene: PASS (files=17, gz_scanned=8, 0 CRLF, 0 trailing ws, 0 draft markers, 0 private matches)

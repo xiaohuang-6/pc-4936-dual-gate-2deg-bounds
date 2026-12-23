@@ -1,0 +1,81 @@
+{
+  "problem_id": "PC-004936",
+  "problem_title": "Ground-state stability of a ferromagnetic Fermi liquid in the dual-gated two-dimensional electron gas",
+  "claim": "partial result",
+  "problem_status": "open",
+  "summary": "Self-contained exact dual-gate Green's function duality and truncation bounds (Theorem 1), slab-adapted 3D-ball Lieb-Narnhofer electrostatic lower bound within 0.39%-0.44% of the certified 80-dps triangular WC Madelung energy across all 32 grid points (Theorem 2), exact dual-gate Hartree-Fock energy with d_c^HF = 1 a_B strict-convexity no-go proof and q*/k_F mapping into arXiv:2607.13675 (Theorem 3), exact Padé-Hermite Jastrow sign-reversal proof explaining the collapse of the bundled 8-shard QMC sweep plus a monotone C^2 replacement (Theorem 4), and a complete audit of all 160 phase rows.",
+  "theorems": [
+    {
+      "id": "Theorem 1",
+      "name": "Dual-gate Green's function, image/Bessel duality, and certified tail bounds",
+      "r085_k1200_rel_err_interval": [0.0000003126, 0.0000003127],
+      "euler_duality_max_rel_bound": 1.04e-19,
+      "max_periodic_tail_ry_bound": 2.97e-08
+    },
+    {
+      "id": "Theorem 2",
+      "name": "Dual-gate 3D-ball Lieb-Narnhofer electrostatic lower bound",
+      "c_LN_interval": [2.2219682394, 2.2219682395],
+      "R_star_over_rs_interval": [1.0801234497, 1.0801234498],
+      "madelung_gap_mRy_range": [0.174, 0.349],
+      "harmonic_wc_vs_clean_wc_fm_mRy": {"mean": 0.312, "min": 0.178, "max": 0.603}
+    },
+    {
+      "id": "Theorem 3",
+      "name": "Exact dual-gate Hartree-Fock energy, d_c^HF = 1 a_B no-go theorem, and q*/k_F mapping",
+      "dc_HF_aB": 1.0,
+      "rs_FM1_inf_interval": [2.01113779, 2.01113780],
+      "rs_St2_inf_interval": [2.22144146, 2.22144147],
+      "rs_FM1_d55_interval": [2.0114311, 2.0114312],
+      "rs_St2_d55_interval": [2.2216278, 2.2216279],
+      "rs_FM1_d65_interval": [2.0113477, 2.0113478],
+      "rs_St2_d65_interval": [2.2215748, 2.2215749],
+      "inv_dkF_range": [0.3045, 0.6300],
+      "pi_over_2dkF_range": [0.4784, 0.9896]
+    },
+    {
+      "id": "Theorem 4",
+      "name": "Padé-Hermite multiplicative Jastrow sign-reversal proof and monotone C^2 replacement",
+      "x_star_0_interval": [0.4215351654, 0.4215351655],
+      "monotone_C2_verified": true
+    }
+  ],
+  "bundled_simulation_audit": {
+    "solve_cpp_sha256": "aa14f498e372c43036e118bde6e0b60bd5b361b2c64b3b5675ae55f81a483e27",
+    "num_shards": 8,
+    "total_raw_bytes": 108416,
+    "total_gz_bytes": 20028,
+    "grid_points": 32,
+    "phase_rows_audited": 160,
+    "max_ex_err": 1.00e-09,
+    "max_se_err": 4.60e-12,
+    "max_d10_err": 5.00e-10,
+    "max_d1w_err": 7.00e-11,
+    "fl_vmc_below_thm2_lb": {"total": 48, "FL_zeta0.00": 25, "FL_zeta0.50": 23, "FL_zeta1.00": 0},
+    "fl_dmc_tau1_range_ry": [0.3594, 1.2576],
+    "fl_dmc_tau1_acc_range": [0.382, 0.777],
+    "fl_dmc_tau2_acc_range": [0.651, 0.948],
+    "wc_safm_blowup_points": [[55, 40], [58, 43], [65, 46], [58, 49], [62, 49]],
+    "wc_gamma_all_runs": 7.65,
+    "clean_wc_points": 27,
+    "clean_wc_fm_below_safm": 23,
+    "clean_wc_diff_mean_mRy": -0.0878,
+    "clean_wc_diff_range_mRy": [-0.2611, 0.0832],
+    "bugs_identified": [
+      "Multiplicative Padé-Hermite Jastrow cutoff creates a giant attractive pair well (max(-u) up to 9.01, exp(2 max(-u)) up to 6.72e7) collapsing FL walkers and causing 48/96 FL VMC rows below Theorem 2 LB and 96/96 FL DMC blowups",
+      "5/32 WC_sAFM DMC runs blow up at tau1 (acc 0.496-0.892), producing bogus linear-extrapolated energies -14.19 to -48.62 mRy/e below Theorem 2 LB and false ground_state = WC_sAFM labels",
+      "Un-converged gamma_wc = 7.65 on all 64/64 WC runs (2-pass coordinate search cap); b_ud is skipped when Ndn = 0 and serialized at its default 1.2/sqrt(rs)",
+      "Bogus crossover self-check (0.04566619) compares V(0.84d) vs V(0.86d) instead of checking both series at r = 0.85d (actual mismatch 3.13e-7)",
+      "quad_err omits between-twist and between-chain variance, masking runaway errors",
+      "Methodological omissions: single N=56 cell, no backflow, limited spin/crystal orders, non-portable std::shuffle"
+    ]
+  },
+  "verification": {
+    "script": "verify.sh",
+    "flint_dps": 80,
+    "tamper_tests_passed": 12,
+    "tamper_tests_total": 12,
+    "expected_output": "check_output.txt"
+  },
+  "open_gap": "Whether a homogeneous, fully polarized (zeta=1) Fermi liquid is the thermodynamic ground state over any finite region of 55 <= d/a_B <= 65 against striped AFM / other WC orders, partially polarized fluids, and intermediate phases remains open."
+}
